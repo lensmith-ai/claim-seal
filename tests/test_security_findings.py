@@ -786,7 +786,7 @@ class Finding9SupplyChainControls(unittest.TestCase):
 
     def test_security_md_says_how_to_report_and_which_versions_are_supported(self):
         text = self._read("SECURITY.md")
-        for needle in ("## Supported versions", "## Reporting a vulnerability", "0.1",
+        for needle in ("## Supported versions", "## Reporting a vulnerability", "0.2",
                        "Report a vulnerability", "Do not open a public issue"):
             self.assertIn(needle, text)
         self.assertIn("SECURITY.md", self._read("README.md"))

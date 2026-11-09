@@ -6,7 +6,7 @@ claim-seal has one release line. Only the newest release gets security fixes.
 
 | version | supported |
 |---|---|
-| 0.1.x (newest) | yes |
+| 0.2.x (newest) | yes |
 | anything older | no |
 
 ## Reporting a vulnerability
