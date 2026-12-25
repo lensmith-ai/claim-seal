@@ -2,10 +2,10 @@
 
 Some release protections are repository settings or signing steps, not files, so no commit can
 switch them on. Each step below is the owner's, and each names the receipt that shows it is done:
-paste that command's output into the release record. Do not open the repository to the public, or
-publish a release, while a receipt is missing.
+paste that command's output into the release record. Do not publish a release while a receipt is
+missing.
 
-## Before the repository is public
+## Repository settings
 
 1. **Private vulnerability reporting is on** (SECURITY.md sends reporters there).
    Settings, Security, "Private vulnerability reporting": Enable.
