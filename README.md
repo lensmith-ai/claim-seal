@@ -8,7 +8,7 @@ It does not stop at "does the source exist." For each sentence it asks one more 
 
 ## Try it (no key, no install)
 
-You need Python 3.10 or newer. There is nothing to install. From a copy of this repository:
+You need Git and Python 3.10 or newer on macOS or Linux. The demo installs nothing:
 
 ```sh
 git clone https://github.com/lensmith-ai/claim-seal.git
@@ -25,7 +25,7 @@ The demo replays recorded judge answers about an invented town. Everything after
 
 ## Use it on your own writing
 
-To get the `claim-seal` command, use a virtual environment. There are no runtime dependencies.
+To get the `claim-seal` command, use a virtual environment. There are no runtime dependencies. claim-seal is not on PyPI: install it from a clone, as below, or from the wheel on the [releases page](https://github.com/lensmith-ai/claim-seal/releases).
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -e .
