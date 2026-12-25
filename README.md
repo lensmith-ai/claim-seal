@@ -4,7 +4,7 @@
 
 <p align="center"><img src="docs/readme/how-it-works.png" width="860" alt="Drawing: how claim-seal works, as six stations on one bench. 1 Text + sources: writing whose claims cite sources by title, plus the sources, each fingerprinted with SHA-256. 2 Pass 1, find: plain code, no model; each cited title must match a source you gave, otherwise unresolved. 3 Pass 2, support: one model call per claim, supported, partial or unsupported; a quote is kept only if found exactly. 4 Each sentence: marked against each source as says what it says, goes further, contradicts, or unrated. 5 The seal: one row per claim per citation, chained by hash, so editing a row fails the check. 6 Not sealed: claim verdicts and reasons, sentence labels, overclaim flags, rule ids."></p>
 
-It does not stop at "does the source exist." For each sentence it asks one more thing: does the source say this, go further than it says, or contradict it?
+It does not stop at "does the source exist." For each sentence it asks one more thing: does the source say this, does the sentence go further than the source, or does the source contradict it?
 
 ## Try it (no key, no install)
 
