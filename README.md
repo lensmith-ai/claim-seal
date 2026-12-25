@@ -1,21 +1,10 @@
 # claim-seal
 
-<p align="center"><img src="docs/readme/how-it-works.png" width="860" alt="Drawing: how claim-seal works, as six stations on one bench. 1 Text + sources: writing whose claims cite sources by title, plus the sources, each fingerprinted with SHA-256. 2 Pass 1, find: plain code, no model; each cited title must match a source you gave, otherwise unresolved. 3 Pass 2, support: one model call per claim, supported, partial or unsupported; a quote is kept only if found exactly. 4 Each sentence: marked against each source as says what it says, goes further, contradicts, or unrated. 5 The seal: one row per claim per citation, chained by hash, so editing a row fails the check. 6 Not sealed: claim verdicts and reasons, sentence labels, overclaim flags, rule ids."></p>
-
 **claim-seal checks whether each claim in a piece of writing is backed by the source it cites, then seals the result so a later edit shows.** It is for people who write or publish short sourced pieces, by hand or with an AI, and want to know which claims go further than their sources.
 
+<p align="center"><img src="docs/readme/how-it-works.png" width="860" alt="Drawing: how claim-seal works, as six stations on one bench. 1 Text + sources: writing whose claims cite sources by title, plus the sources, each fingerprinted with SHA-256. 2 Pass 1, find: plain code, no model; each cited title must match a source you gave, otherwise unresolved. 3 Pass 2, support: one model call per claim, supported, partial or unsupported; a quote is kept only if found exactly. 4 Each sentence: marked against each source as says what it says, goes further, contradicts, or unrated. 5 The seal: one row per claim per citation, chained by hash, so editing a row fails the check. 6 Not sealed: claim verdicts and reasons, sentence labels, overclaim flags, rule ids."></p>
+
 It does not stop at "does the source exist." For each sentence it asks one more thing: does the source say this, go further than it says, or contradict it?
-
-## Why I made it
-
-I use AI to write short briefs from articles. The claims that worry me are not the wrong ones. They are the plausible ones. The source hints at something, and the brief says the source states it.
-
-claim-seal marks that step. Since 2026-10-25, every brief my briefing tool writes is also run through it, beside the checker it was taken out of. That checker still decides what the reader sees. On the first 5 briefs (as of 2026-10-26), the two agreed on 30 of 30 claim verdicts. The test replayed the same model answers through both, so it compares code, not judgement.
-
-Two things I learned:
-
-- A model's "supported" means little without the quote. If claim-seal cannot find the quoted passage in the source, it records the claim as unresolved, not supported.
-- Even a found quote proves only that the passage exists. It does not prove the passage backs the claim. That part is still a model's reading, so claim-seal says so.
 
 ## Try it (no key, no install)
 
@@ -71,6 +60,17 @@ Input formats, every option, size limits and the other functions are in [docs/re
 4. **Seal.** One row per claim per citation, holding where the passage sits and its SHA-256 digest, never the text. The rows are chained by hash. Edit a row and `verify-seal` fails.
 
 The long version, with the relation words and how "contradicts wins": [docs/how-it-works.md](docs/how-it-works.md).
+
+## Why I made it
+
+I use AI to write short briefs from articles. The claims that worry me are not the wrong ones. They are the plausible ones. The source hints at something, and the brief says the source states it.
+
+claim-seal marks that step. Since 2026-10-25, every brief my briefing tool writes is also run through it, beside the checker it was taken out of. That checker still decides what the reader sees. On the first 5 briefs (as of 2026-10-26), the two agreed on 30 of 30 claim verdicts. The test replayed the same model answers through both, so it compares code, not judgement.
+
+Two things I learned:
+
+- A model's "supported" means little without the quote. If claim-seal cannot find the quoted passage in the source, it records the claim as unresolved, not supported.
+- Even a found quote proves only that the passage exists. It does not prove the passage backs the claim. That part is still a model's reading, so claim-seal says so.
 
 ## What it does not do
 
